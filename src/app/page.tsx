@@ -29,7 +29,6 @@ import RevealLine from "@/components/RevealLine";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import SkillGroups from "@/components/SkillGroups";
 import PlatformRows from "@/components/PlatformRows";
-import CountUp from "@/components/CountUp";
 import LocalTime from "@/components/LocalTime";
 
 const HeroOrb = dynamic(() => import("@/components/HeroOrb"), {
@@ -504,7 +503,7 @@ export default function Home() {
           >
             <span className="text-sm font-mono text-[#ff5c00] tracking-widest">03 — COMPETITIVE PROGRAMMING</span>
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 mb-8">
-              <RevealLine><CountUp to={1000} suffix="+" /> <span className="text-stroke">PROBLEMS</span></RevealLine>
+              <RevealLine>CODING <span className="text-stroke">PROFILES</span></RevealLine>
             </h2>
             <p className="text-xl text-[#6b6b6b] mb-16 max-w-2xl">
               Love challenging contests and problem-solving across multiple platforms.
