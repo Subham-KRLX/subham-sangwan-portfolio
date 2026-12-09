@@ -24,7 +24,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import dynamic from "next/dynamic";
 import ResumeLink from "@/components/ResumeLink";
+import RevealLine from "@/components/RevealLine";
+import ProjectShowcase from "@/components/ProjectShowcase";
+
+const HeroOrb = dynamic(() => import("@/components/HeroOrb"), {
+  ssr: false,
+  loading: () => <div className="orb-fallback absolute inset-[12%] rounded-full" />,
+});
 
 const GITHUB_USERNAME = "Subham-KRLX";
 const LINKEDIN_URL = "https://www.linkedin.com/in/subham-sangwan-592a0a316/";
@@ -112,8 +120,10 @@ export default function Home() {
   const [projectFilter, setProjectFilter] = useState("All");
   const [contactFeedback, setContactFeedback] = useState("");
   const [copyPending, setCopyPending] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const visibleProjects = projects.filter(project => projectFilter === "All" || project.category === projectFilter);
   const reduceMotion = useReducedMotion();
+  const pinned = !reduceMotion && visibleProjects.length > 1;
   const roles = ["Full-Stack Developer", "Open Source Contributor", "Product Manager Intern"];
   const containerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -158,6 +168,13 @@ export default function Home() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
     if (reduceMotion) return;
     const interval = setInterval(() => {
       setCurrentRole((prev) => (prev + 1) % roles.length);
@@ -199,12 +216,17 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div ref={containerRef} className="min-h-screen bg-[#faf8f5] text-[#1a1a1a] overflow-x-hidden">
+    <div ref={containerRef} className="min-h-screen bg-[#faf8f5] text-[#1a1a1a] overflow-x-clip">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="fixed inset-0 noise pointer-events-none z-50" />
 
-      <nav aria-label="Primary navigation" className="fixed top-0 left-0 right-0 z-40 mix-blend-difference">
-        <div className="max-w-[1800px] mx-auto px-6 md:px-12 py-6 flex items-center justify-between">
+      <nav
+        aria-label="Primary navigation"
+        className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+          scrolled ? "bg-[#1a1a1a]/85 backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.06)]" : "mix-blend-difference"
+        }`}
+      >
+        <div className={`max-w-[1800px] mx-auto px-6 md:px-12 flex items-center justify-between transition-[padding] duration-300 ${scrolled ? "py-4" : "py-6"}`}>
           <motion.a
             href="#home"
             initial={{ opacity: 0 }}
@@ -326,14 +348,18 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative hidden lg:block"
             >
-              <div className="aspect-square max-w-[500px] ml-auto relative">
-                <div className="absolute inset-0 bg-[#ff5c00] animate-blob" />
-                <div className="absolute inset-4 bg-[#faf8f5] flex items-center justify-center animate-blob" style={{ animationDelay: "-4s" }}>
-                  <span className="text-[180px] font-extrabold text-[#1a1a1a]">S</span>
-                </div>
-                <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#1a1a1a] rounded-full flex items-center justify-center animate-float">
+              <div className="aspect-square max-w-[560px] ml-auto relative">
+                <HeroOrb animate={!reduceMotion} />
+                <span className="pointer-events-none absolute bottom-6 left-0 font-mono text-xs tracking-[0.3em] text-[#6b6b6b]">
+                  MOVE YOUR CURSOR
+                </span>
+                <a
+                  href="#projects"
+                  aria-label="Jump to projects"
+                  className="absolute top-2 right-2 w-24 h-24 bg-[#1a1a1a] rounded-full flex items-center justify-center animate-float hover:bg-[#ff5c00] transition-colors"
+                >
                   <ArrowUpRight className="text-white" size={32} />
-                </div>
+                </a>
               </div>
             </motion.div>
           </div>
@@ -373,11 +399,9 @@ export default function Home() {
             <div>
               <span className="text-sm font-mono text-[#ff5c00] tracking-widest">01 — ABOUT</span>
               <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 leading-tight">
-                BUILDING
-                <br />
-                <span className="text-stroke">DIGITAL</span>
-                <br />
-                EXPERIENCES
+                <RevealLine>BUILDING</RevealLine>
+                <RevealLine delay={0.08}><span className="text-stroke">DIGITAL</span></RevealLine>
+                <RevealLine delay={0.16}>EXPERIENCES</RevealLine>
               </h2>
             </div>
 
@@ -444,7 +468,7 @@ export default function Home() {
           >
             <span className="text-sm font-mono text-[#ff5c00] tracking-widest">02 — SKILLS</span>
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 mb-16">
-              TECH <span className="text-stroke" style={{ WebkitTextStroke: "2px white" }}>STACK</span>
+              <RevealLine>TECH <span className="text-stroke" style={{ WebkitTextStroke: "2px white" }}>STACK</span></RevealLine>
             </h2>
 
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
@@ -479,7 +503,7 @@ export default function Home() {
           >
             <span className="text-sm font-mono text-[#ff5c00] tracking-widest">03 — COMPETITIVE PROGRAMMING</span>
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 mb-8">
-              1000+ <span className="text-stroke">PROBLEMS</span>
+              <RevealLine>1000+ <span className="text-stroke">PROBLEMS</span></RevealLine>
             </h2>
             <p className="text-xl text-[#6b6b6b] mb-16 max-w-2xl">
               Love challenging contests and problem-solving across multiple platforms.
@@ -522,7 +546,7 @@ export default function Home() {
           >
             <span className="text-sm font-mono text-[#ff5c00] tracking-widest">04 — OPEN SOURCE</span>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold mt-4 mb-16 break-words">
-              MERGED PRS
+              <RevealLine>MERGED PRS</RevealLine>
             </h2>
 
             <div className="space-y-4">
@@ -579,7 +603,7 @@ export default function Home() {
           >
             <span className="text-sm font-mono text-[#ff5c00] tracking-widest">05 — PROJECTS</span>
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 mb-8">
-              SELECTED <span className="text-stroke">WORK</span>
+              <RevealLine>SELECTED <span className="text-stroke">WORK</span></RevealLine>
             </h2>
 
             <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2 mb-8">
@@ -599,7 +623,7 @@ export default function Home() {
             <p role="status" className="text-sm text-[#6b6b6b] mb-6">
               {visibleProjects.length} projects{projectFilter === "All" ? "" : ` in ${projectFilter}`}
             </p>
-            <div id="project-grid" className="grid md:grid-cols-2 gap-8">
+            <div id="project-grid" className={`grid md:grid-cols-2 gap-8 ${pinned ? "lg:hidden" : ""}`}>
               {visibleProjects.map((project, index) => (
                 <motion.div
                   key={project.name}
@@ -673,6 +697,11 @@ export default function Home() {
             </div>
           </motion.div>
         </div>
+        {pinned && (
+          <div className="hidden lg:block w-screen ml-[calc(50%-50vw)]">
+            <ProjectShowcase projects={visibleProjects} />
+          </div>
+        )}
       </section>
 
       <section id="contact" className="py-32 px-6 md:px-12 bg-[#1a1a1a] text-white">
@@ -687,9 +716,8 @@ export default function Home() {
               <div>
                 <span className="text-sm font-mono text-[#ff5c00] tracking-widest">06 — CONTACT</span>
                 <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 leading-tight">
-                  LET&apos;S WORK
-                  <br />
-                  <span className="text-stroke" style={{ WebkitTextStroke: "2px white" }}>TOGETHER</span>
+                  <RevealLine>LET&apos;S WORK</RevealLine>
+                  <RevealLine delay={0.08}><span className="text-stroke" style={{ WebkitTextStroke: "2px white" }}>TOGETHER</span></RevealLine>
                 </h2>
                 <p className="text-xl text-white/60 mt-8 max-w-md">
                   Have a project in mind? Let&apos;s create something amazing together.

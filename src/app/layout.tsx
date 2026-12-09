@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Mono, Syne } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -63,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} ${spaceMono.variable} scroll-smooth`}>
       <body className="antialiased">
+        <SmoothScroll />
         {children}
       </body>
     </html>

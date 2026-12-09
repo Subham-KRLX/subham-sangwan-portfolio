@@ -173,3 +173,26 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Shown while the 3D hero loads, and close to its first frame. */
+.orb-fallback {
+  background: radial-gradient(circle at 35% 30%, #ffd2b3 0%, #ff5c00 45%, #c23a00 100%);
+  filter: blur(2px);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.lenis {
+  scroll-behavior: auto !important;
+}
