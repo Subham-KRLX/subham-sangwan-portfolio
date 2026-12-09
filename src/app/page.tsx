@@ -13,7 +13,6 @@ import {
   MapPin,
   ExternalLink,
   ArrowUpRight,
-  Trophy,
   GitPullRequest,
   Menu,
   X,
@@ -29,6 +28,9 @@ import ResumeLink from "@/components/ResumeLink";
 import RevealLine from "@/components/RevealLine";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import SkillGroups from "@/components/SkillGroups";
+import PlatformRows from "@/components/PlatformRows";
+import CountUp from "@/components/CountUp";
+import LocalTime from "@/components/LocalTime";
 
 const HeroOrb = dynamic(() => import("@/components/HeroOrb"), {
   ssr: false,
@@ -55,10 +57,10 @@ const skills = [
 ];
 
 const cpPlatforms = [
-  { name: "Codeforces", url: "https://codeforces.com/profile/KRLX", rank: "Active" },
-  { name: "CodeChef", url: "https://www.codechef.com/users/krlx", rank: "Active" },
-  { name: "LeetCode", url: "https://leetcode.com/u/KRLX2005/", rank: "Active" },
-  { name: "GitHub", url: "https://github.com/Subham-KRLX", rank: "Active" },
+  { name: "Codeforces", url: "https://codeforces.com/profile/KRLX", handle: "KRLX" },
+  { name: "CodeChef", url: "https://www.codechef.com/users/krlx", handle: "krlx" },
+  { name: "LeetCode", url: "https://leetcode.com/u/KRLX2005/", handle: "KRLX2005" },
+  { name: "GitHub", url: "https://github.com/Subham-KRLX", handle: "Subham-KRLX" },
 ];
 
 const heroButtons = [
@@ -502,35 +504,13 @@ export default function Home() {
           >
             <span className="text-sm font-mono text-[#ff5c00] tracking-widest">03 — COMPETITIVE PROGRAMMING</span>
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 mb-8">
-              <RevealLine>1000+ <span className="text-stroke">PROBLEMS</span></RevealLine>
+              <RevealLine><CountUp to={1000} suffix="+" /> <span className="text-stroke">PROBLEMS</span></RevealLine>
             </h2>
             <p className="text-xl text-[#6b6b6b] mb-16 max-w-2xl">
               Love challenging contests and problem-solving across multiple platforms.
             </p>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {cpPlatforms.map((platform, index) => (
-                <motion.a
-                  key={platform.name}
-                  href={platform.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.02 }}
-                  className="border-2 border-[#1a1a1a] p-8 group hover:bg-[#1a1a1a] transition-all text-left"
-                >
-                  <div className="flex items-center justify-between mb-6">
-                    <Trophy size={24} className="text-[#ff5c00]" />
-                    <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 text-white transition-opacity" />
-                  </div>
-                  <h3 className="text-2xl font-bold group-hover:text-white transition-colors">{platform.name}</h3>
-                  <p className="text-sm text-[#6b6b6b] mt-2 group-hover:text-white/60 transition-colors">{platform.rank}</p>
-                </motion.a>
-              ))}
-            </div>
+            <PlatformRows platforms={cpPlatforms} />
           </motion.div>
         </div>
       </section>
@@ -714,16 +694,33 @@ export default function Home() {
             <div className="grid lg:grid-cols-2 gap-16">
               <div>
                 <span className="text-sm font-mono text-[#ff5c00] tracking-widest">06 — CONTACT</span>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs tracking-widest uppercase text-white/70">
+                  <span className="inline-flex items-center gap-2 border border-white/20 px-3 py-1.5">
+                    <span className="relative flex size-2">
+                      <span className="absolute inline-flex size-full rounded-full bg-[#3ddc84] opacity-75 motion-safe:animate-ping" />
+                      <span className="relative inline-flex size-2 rounded-full bg-[#3ddc84]" />
+                    </span>
+                    Available for internships
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <MapPin size={14} aria-hidden="true" /> Pune, India <LocalTime />
+                  </span>
+                </div>
                 <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 leading-tight">
                   <RevealLine>LET&apos;S WORK</RevealLine>
                   <RevealLine delay={0.08}><span className="text-stroke" style={{ WebkitTextStroke: "2px white" }}>TOGETHER</span></RevealLine>
                 </h2>
                 <p className="text-xl text-white/60 mt-8 max-w-md">
-                  Have a project in mind? Let&apos;s create something amazing together.
+                  Hiring for a software or AI/ML internship, or have a project in mind? Send me a message.
                 </p>
-                <div className="mt-8 flex items-center gap-3 max-w-full">
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="min-w-0 break-all font-mono text-sm text-white/90 hover:text-[#ff5c00] transition-colors">
-                    {CONTACT_EMAIL}
+                <div className="mt-10 flex items-center gap-3 max-w-full">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="group relative min-w-0 break-words text-lg sm:text-2xl xl:text-3xl font-bold text-white hover:text-[#ff5c00] transition-colors"
+                  >
+                    {CONTACT_EMAIL.split("@")[0]}
+                    <wbr />@{CONTACT_EMAIL.split("@")[1]}
+                    <span aria-hidden="true" className="absolute left-0 -bottom-1 h-0.5 w-full origin-left scale-x-0 bg-[#ff5c00] transition-transform duration-500 group-hover:scale-x-100" />
                   </a>
                   <button
                     type="button"
@@ -739,6 +736,25 @@ export default function Home() {
                 <p role="status" aria-live="polite" aria-atomic="true" className="mt-3 min-h-12 max-w-md text-sm text-white/80">
                   {contactFeedback}
                 </p>
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    { name: "LinkedIn", url: LINKEDIN_URL, icon: Linkedin },
+                    { name: "GitHub", url: `https://github.com/${GITHUB_USERNAME}`, icon: Github },
+                  ].map(({ name, url, icon: Icon }) => (
+                    <a
+                      key={name}
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${name} (opens in a new tab)`}
+                      className="group inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#1a1a1a] transition-colors"
+                    >
+                      <Icon size={18} aria-hidden="true" />
+                      {name}
+                      <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:rotate-45" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <form className="space-y-6" onSubmit={handleContactSubmit} onInput={event => {
@@ -782,7 +798,7 @@ export default function Home() {
                     required
                     placeholder="Tell me about your project..."
                     rows={6}
-                    className="bg-transparent border-white/20 border-2 text-white placeholder:text-white/30 focus:border-[#ff5c00] resize-none"
+                    className="min-h-40 bg-transparent border-white/20 border-2 text-white placeholder:text-white/30 focus:border-[#ff5c00] resize-none"
                   />
                 </div>
                 <Button
