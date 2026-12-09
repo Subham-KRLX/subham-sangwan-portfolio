@@ -28,6 +28,7 @@ import dynamic from "next/dynamic";
 import ResumeLink from "@/components/ResumeLink";
 import RevealLine from "@/components/RevealLine";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import SkillGroups from "@/components/SkillGroups";
 
 const HeroOrb = dynamic(() => import("@/components/HeroOrb"), {
   ssr: false,
@@ -80,7 +81,7 @@ const projects = [
     tags: ["DSA", "Visualization"],
     url: `https://${GITHUB_USERNAME.toLowerCase()}.github.io/Evolving-Pointer/`,
     github: `https://github.com/${GITHUB_USERNAME}/Evolving-Pointer`,
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/02253137-82ae-4624-a930-8d5ded9c6481/Screenshot-2026-01-15-at-7.03.46-PM-resized-1768484044102.webp?width=8000&height=8000&resize=contain"
+    image: "/projects/evolving-pointer.jpg"
   },
   {
     name: "Property Valuation Advisor",
@@ -100,7 +101,7 @@ const projects = [
     tags: ["Next.js", "TypeScript", "GSAP"],
     url: "https://porsche-premium-car-experience-three.vercel.app/",
     github: `https://github.com/${GITHUB_USERNAME}/Porsche-premium-car-experience`,
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/02253137-82ae-4624-a930-8d5ded9c6481/Screenshot-2026-01-15-at-7.19.56-PM-resized-1768485064168.webp?width=8000&height=8000&resize=contain"
+    image: "/projects/porsche-premium-car-experience.jpg"
   },
   {
     name: "Wine Quality Predictor",
@@ -110,7 +111,7 @@ const projects = [
     tags: ["Python", "FastAPI", "React", "Docker"],
     url: "https://wine-quality-predictor-pi.vercel.app/",
     github: `https://github.com/${GITHUB_USERNAME}/Wine-quality-predictor-`,
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/02253137-82ae-4624-a930-8d5ded9c6481/Screenshot-2026-01-15-at-7.20.15-PM-resized-1768485064164.webp?width=8000&height=8000&resize=contain"
+    image: "/projects/wine-quality-predictor.jpg"
   },
 ];
 
@@ -121,6 +122,7 @@ export default function Home() {
   const [contactFeedback, setContactFeedback] = useState("");
   const [copyPending, setCopyPending] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const visibleProjects = projects.filter(project => projectFilter === "All" || project.category === projectFilter);
   const reduceMotion = useReducedMotion();
   const pinned = !reduceMotion && visibleProjects.length > 1;
@@ -166,6 +168,15 @@ export default function Home() {
       menuButton?.focus();
     };
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    // Only one orb canvas runs at a time: the large one beside the text, or the compact one behind it.
+    const media = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40);
@@ -292,8 +303,13 @@ export default function Home() {
       <section id="home" className="min-h-screen relative flex flex-col justify-between pt-32 pb-12">
         <div className="absolute top-20 right-12 w-[500px] h-[500px] bg-[#ff5c00] opacity-20 blur-[150px] rounded-full" />
         <div className="absolute bottom-20 left-12 w-[400px] h-[400px] bg-[#1a1a1a] opacity-10 blur-[120px] rounded-full" />
+        {isDesktop === false && (
+          <div className="lg:hidden pointer-events-none absolute -right-[18%] top-16 w-[78vw] max-w-[420px] aspect-square opacity-75">
+            <HeroOrb animate={!reduceMotion} compact />
+          </div>
+        )}
 
-        <div className="flex-1 flex items-center px-6 md:px-12">
+        <div className="relative z-10 flex-1 flex items-center px-6 md:px-12">
           <div className="max-w-[1800px] min-w-0 mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -349,7 +365,7 @@ export default function Home() {
               className="relative hidden lg:block"
             >
               <div className="aspect-square max-w-[560px] ml-auto relative">
-                <HeroOrb animate={!reduceMotion} />
+                {isDesktop && <HeroOrb animate={!reduceMotion} />}
                 <span className="pointer-events-none absolute bottom-6 left-0 font-mono text-xs tracking-[0.3em] text-[#6b6b6b]">
                   MOVE YOUR CURSOR
                 </span>
@@ -471,24 +487,7 @@ export default function Home() {
               <RevealLine>TECH <span className="text-stroke" style={{ WebkitTextStroke: "2px white" }}>STACK</span></RevealLine>
             </h2>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-              {skills.map((skill, index) => (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{ y: -8, backgroundColor: "#ff5c00" }}
-                  className="border border-white/20 p-6 text-center cursor-default transition-all group"
-                >
-                  <span className="text-3xl font-bold text-white/20 group-hover:text-white transition-colors">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="mt-2 text-sm font-medium">{skill}</p>
-                </motion.div>
-              ))}
-            </div>
+            <SkillGroups />
           </motion.div>
         </div>
       </section>

@@ -106,10 +106,12 @@ const fragmentShader = /* glsl */ `
     color += specular * 0.9;
     color = mix(color, uGlow, fresnel * 0.7);
     gl_FragColor = vec4(color, 1.0);
+    // The uniforms hold linear colors, so convert back to sRGB or the orange turns red.
+    #include <colorspace_fragment>
   }
 `;
 
-function Orb({ animate }: { animate: boolean }) {
+function Orb({ animate, compact }: { animate: boolean; compact: boolean }) {
   const mesh = useRef<Mesh>(null);
   const material = useRef<ShaderMaterial>(null);
   const uniforms = useMemo(
@@ -133,13 +135,15 @@ function Orb({ animate }: { animate: boolean }) {
       0.08,
     );
     // Lean toward the pointer, and turn further as the hero scrolls away.
-    mesh.current.rotation.y = MathUtils.lerp(mesh.current.rotation.y, state.pointer.x * 0.6 + scroll * 1.5, 0.05);
-    mesh.current.rotation.x = MathUtils.lerp(mesh.current.rotation.x, -state.pointer.y * 0.4, 0.05);
+    // Touch screens have no hover, so the compact orb turns slowly by itself instead.
+    const drift = compact ? state.clock.elapsedTime * 0.15 : state.pointer.x * 0.6;
+    mesh.current.rotation.y = MathUtils.lerp(mesh.current.rotation.y, drift + scroll * 1.5, 0.05);
+    mesh.current.rotation.x = MathUtils.lerp(mesh.current.rotation.x, compact ? 0 : -state.pointer.y * 0.4, 0.05);
   });
 
   return (
     <mesh ref={mesh}>
-      <icosahedronGeometry args={[1, 96]} />
+      <icosahedronGeometry args={[1, compact ? 48 : 96]} />
       <shaderMaterial
         ref={material}
         uniforms={uniforms}
@@ -150,16 +154,16 @@ function Orb({ animate }: { animate: boolean }) {
   );
 }
 
-export default function HeroOrb({ animate }: { animate: boolean }) {
+export default function HeroOrb({ animate, compact = false }: { animate: boolean; compact?: boolean }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 4.2], fov: 45 }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      dpr={compact ? [1, 1.5] : [1, 1.75]}
+      gl={{ antialias: !compact, alpha: true, powerPreference: compact ? "low-power" : "high-performance" }}
       frameloop={animate ? "always" : "demand"}
       aria-hidden="true"
     >
-      <Orb animate={animate} />
+      <Orb animate={animate} compact={compact} />
     </Canvas>
   );
 }

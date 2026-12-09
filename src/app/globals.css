@@ -196,3 +196,12 @@ html.lenis body {
 html.lenis {
   scroll-behavior: auto !important;
 }
+
+/* A soft light that follows the pointer across the dark skills list. */
+.skills-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--spot-x, -999px) var(--spot-y, -999px), rgba(255, 92, 0, 0.16), transparent 70%);
+}
