@@ -1,29 +1,22 @@
 import type { Metadata } from "next";
-import { Space_Mono, Syne } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const syne = Syne({
+const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-syne",
-});
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-  variable: "--font-space-mono",
+  variable: "--font-grotesk",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://subham-sangwan-portfolio-kappa.vercel.app"),
   title: {
-    default: "Subham Sangwan | Product and Full-Stack Developer",
+    default: "Subham Sangwan | Open-source and full-stack developer",
     template: "%s | Subham Sangwan",
   },
   description:
-    "Portfolio of Subham Sangwan, a product management intern, full-stack developer, and open-source contributor working with React, Next.js, Node.js, Python, and AI/ML.",
+    "Subham Sangwan fixes open-source software and builds things for the web. 60+ pull requests merged into Apache and Microsoft projects.",
   keywords: [
     "Subham Sangwan",
     "product manager intern",
@@ -40,19 +33,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    title: "Subham Sangwan | Product and Full-Stack Developer",
+    title: "Subham Sangwan | Open-source and full-stack developer",
     description:
-      "Explore Subham Sangwan's product, full-stack development, competitive programming, and open-source work.",
+      "60+ pull requests merged into Apache and Microsoft projects, and the things I built along the way.",
     siteName: "Subham Sangwan Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subham Sangwan | Product and Full-Stack Developer",
+    title: "Subham Sangwan | Open-source and full-stack developer",
     description:
-      "Product management, full-stack development, and open-source work by Subham Sangwan.",
-  },
-  icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>SS</text></svg>",
+      "60+ pull requests merged into Apache and Microsoft projects, and the things I built along the way.",
   },
 };
 
@@ -62,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${spaceMono.variable} scroll-smooth`}>
+    <html lang="en" className={grotesk.variable}>
       <body className="antialiased">
         <SmoothScroll />
         {children}
