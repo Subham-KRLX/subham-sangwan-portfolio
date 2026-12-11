@@ -1,0 +1,362 @@
+[
+ {
+  "repo": "apache/sedona",
+  "number": 2114,
+  "title": "Add comprehensive VSCode development guide",
+  "date": "2025-07-22"
+ },
+ {
+  "repo": "apache/sedona",
+  "number": 2151,
+  "title": "Update Discord badge to resolve broken link in README",
+  "date": "2025-07-25"
+ },
+ {
+  "repo": "apache/sedona",
+  "number": 2421,
+  "title": "Use check_pd_series_equal in geopandas tests",
+  "date": "2025-11-10"
+ },
+ {
+  "repo": "apache/sedona",
+  "number": 2486,
+  "title": "Implement intersection_all",
+  "date": "2025-11-12"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 2267,
+  "title": "Improve getting started and README documentation",
+  "date": "2025-11-19"
+ },
+ {
+  "repo": "apache/iceberg-cpp",
+  "number": 319,
+  "title": "Add support to customize download url of vendored dependencies",
+  "date": "2025-11-25"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 58583,
+  "title": "Add PYTHON_LTO build arg for FIPS compliance",
+  "date": "2025-11-28"
+ },
+ {
+  "repo": "microsoft/MIEngine",
+  "number": 1529,
+  "title": "Fix long debugger arguments being cut off",
+  "date": "2025-12-19"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 59651,
+  "title": "Remove documentation on TimeDeltaSensorAsync",
+  "date": "2025-12-31"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 59973,
+  "title": "Fix log task instance join",
+  "date": "2026-01-07"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 60222,
+  "title": "Fix log task instance join (3.1 backport)",
+  "date": "2026-01-07"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 60361,
+  "title": "Add test for sensitive config masking in airflowctl",
+  "date": "2026-01-31"
+ },
+ {
+  "repo": "apache/sedona",
+  "number": 2602,
+  "title": "Add CITATION.cff file for proper software citation",
+  "date": "2026-02-10"
+ },
+ {
+  "repo": "apache/doris-website",
+  "number": 3193,
+  "title": "Correct triggers information schema documentation",
+  "date": "2026-02-10"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 61105,
+  "title": "Add integration tests for config sensitive masking in airflowctl",
+  "date": "2026-02-11"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 3649,
+  "title": "Publish to Artifact Hub",
+  "date": "2026-02-16"
+ },
+ {
+  "repo": "microsoft/vscode-cpptools",
+  "number": 14108,
+  "title": "Attach the debugger to a program by name",
+  "date": "2026-02-18"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 62060,
+  "title": "Fix Trigger UI form rendering for null enum values",
+  "date": "2026-03-02"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 61568,
+  "title": "Expose the TaskInstance API",
+  "date": "2026-03-03"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 62848,
+  "title": "Wire up the logical date filter on the DAG runs page",
+  "date": "2026-03-04"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63205,
+  "title": "Fix grid view URL for dynamic task groups",
+  "date": "2026-03-09"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 62241,
+  "title": "Fix the MSGraph sensor timeout",
+  "date": "2026-03-10"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 62905,
+  "title": "Fix a Breeze worktree issue",
+  "date": "2026-03-10"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63141,
+  "title": "Fix regression in security iframe navigation logic with basename",
+  "date": "2026-03-12"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63623,
+  "title": "Remove unmaintained sqlean.py dependency from Amazon provider",
+  "date": "2026-03-15"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63639,
+  "title": "Fix the task duration tooltip",
+  "date": "2026-03-18"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63898,
+  "title": "Add RedisTaskHandler configuration example",
+  "date": "2026-03-20"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63739,
+  "title": "Elasticsearch logging exception details are missing in task logs tab",
+  "date": "2026-03-22"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64070,
+  "title": "Support Elasticsearch 9 in Elasticsearch Provider",
+  "date": "2026-03-23"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 63986,
+  "title": "Fix crashes on the user and role pages",
+  "date": "2026-03-24"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64145,
+  "title": "Fix FAB DB manager discovery in migration-only contexts",
+  "date": "2026-03-24"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64156,
+  "title": "Fix crashes on the user and role pages (3.1 backport)",
+  "date": "2026-03-25"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64067,
+  "title": "Restore live stdout logging for Elasticsearch in Airflow 3",
+  "date": "2026-04-01"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64787,
+  "title": "Remove outdated reference to Dag Dependencies view",
+  "date": "2026-04-08"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64404,
+  "title": "Update operator link target based on origin",
+  "date": "2026-04-09"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 4148,
+  "title": "Fix nosql namespace / table name clash",
+  "date": "2026-04-13"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 65409,
+  "title": "Fix chart image volume schema validation",
+  "date": "2026-04-20"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 65579,
+  "title": "Fix DetachedInstanceError in OpenLineage listener when accessing DagRun note",
+  "date": "2026-04-22"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 64591,
+  "title": "Support API authentication for Zendesk",
+  "date": "2026-05-11"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 67222,
+  "title": "Fix EMR Serverless task failure on transient AWS throttling errors",
+  "date": "2026-05-22"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 67169,
+  "title": "Update browser tab title dynamically with DAG name",
+  "date": "2026-05-24"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 67340,
+  "title": "Add incremental refresh support to TableauOperator",
+  "date": "2026-05-26"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 68118,
+  "title": "Fix DagFileProcessorManager silent hang on DB lock contention",
+  "date": "2026-06-07"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 66077,
+  "title": "Fix AirflowSDKConfigParser missing mask_secrets method",
+  "date": "2026-06-07"
+ },
+ {
+  "repo": "apache/airflow",
+  "number": 74269,
+  "title": "Make ZIP_REGEX case-insensitive to match .ZIP archives",
+  "date": "2026-10-18"
+ },
+ {
+  "repo": "apache/sedona",
+  "number": 2515,
+  "title": "Add to_sedonadb() for SedonaSpark to SedonaDB conversion",
+  "date": "2026-10-20"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4614,
+  "title": "Expose create_personal_access_token",
+  "date": "2026-10-28"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4764,
+  "title": "Reject malformed user headers before sending",
+  "date": "2026-11-07"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4789,
+  "title": "Rewind unread batches on reader close",
+  "date": "2026-11-14"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4719,
+  "title": "Reproduce overlapping newest-first message pages",
+  "date": "2026-11-16"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4912,
+  "title": "Count user headers in reader prefetch budgets",
+  "date": "2026-11-17"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 6161,
+  "title": "Summarize empty tables without snapshots metadata",
+  "date": "2026-11-21"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4966,
+  "title": "Keep batch position across consumer iterations",
+  "date": "2026-11-24"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 4996,
+  "title": "Keep batch position across consumer iterations",
+  "date": "2026-11-25"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 6186,
+  "title": "Exclude scoped namespace from find results",
+  "date": "2026-11-27"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 6233,
+  "title": "Paginate policy listings in setup export",
+  "date": "2026-12-01"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 5091,
+  "title": "Report consumer shutdown errors on stream destroy",
+  "date": "2026-12-02"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 5127,
+  "title": "Drop retained batches after partition revocation",
+  "date": "2026-12-02"
+ },
+ {
+  "repo": "apache/iggy",
+  "number": 5279,
+  "title": "Store in-flight offsets after revocation",
+  "date": "2026-12-10"
+ },
+ {
+  "repo": "apache/polaris",
+  "number": 6308,
+  "title": "Validate policy files during setup dry run",
+  "date": "2026-12-11"
+ }
+]
