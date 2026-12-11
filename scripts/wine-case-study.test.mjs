@@ -49,9 +49,15 @@ test("benchmark figures are rendered from the saved report with the live-model c
 });
 
 test("the case study includes its screenshot, dataset attribution and pinned evidence", () => {
-  assert.ok(existsSync(new URL("../public/case-studies/wine-prediction.png", import.meta.url)));
-  assert.match(markup, /alt="VinoPredict prediction form/);
+  assert.ok(existsSync(new URL("../public/projects/wine.webp", import.meta.url)));
+  assert.match(markup, /alt="VinoPredict home page/);
   assert.match(markup, /CC BY 4\.0/);
   assert.match(markup, /blob\/2c45b157821bf861d06631da1392e1fa59eb1f45\/frontend\/src\/data\/evaluation.json/);
   assert.match(report.dataset_sha256, /^[a-f0-9]{64}$/);
+});
+
+test("the good-wine result keeps its trade-off", () => {
+  for (const text of ["6 of 264 (2%)", "154 of 264 (58%)", "154 of 251 (61%)", "4 in 10"]) {
+    assert.ok(markup.includes(text), `Missing: ${text}`);
+  }
 });

@@ -17,6 +17,10 @@ const links = [
   ["Wine Quality Predictor source", "https://github.com/Subham-KRLX/Wine-quality-predictor-"],
   ["Airflow merged contribution", "https://github.com/apache/airflow/pull/68118"],
   ["VS Code C++ merged contribution", "https://github.com/microsoft/vscode-cpptools/pull/14108"],
+  ["Sedona merged contribution", "https://github.com/apache/sedona/pull/2114"],
+  ["Iggy merged contribution", "https://github.com/apache/iggy/pull/5127"],
+  ["Porsche case study source", "https://github.com/Subham-KRLX/Porsche-premium-car-experience/blob/d2dd1aad21cbb108b408d231aaabf1691fd96dd3/src/lib/ignition.ts"],
+  ["Wine case study source", "https://github.com/Subham-KRLX/Wine-quality-predictor-/blob/9669fd8afcd9e6d7489b77c23f1efc99c8cd4a72/docs/model-evaluation.md"],
   ["MIEngine merged contribution", "https://github.com/microsoft/MIEngine/pull/1529"],
 ];
 

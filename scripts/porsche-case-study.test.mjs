@@ -28,29 +28,25 @@ test("the Porsche case study has route-specific metadata and one main heading", 
   assert.match(markup, /href="\/#projects"/);
 });
 
-test("the screenshot is a real PNG with the expected dimensions and descriptive alt text", () => {
-  const png = readFileSync(new URL("../public/case-studies/porsche-studio.png", import.meta.url));
-  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
-  assert.equal(png.readUInt32BE(16), 1440);
-  assert.equal(png.readUInt32BE(20), 1000);
-  assert.match(markup, /alt="911 Studio showing a white Carrera GTS/);
+test("the photo exists and is described", () => {
+  const photo = readFileSync(new URL("../public/projects/porsche-workshop.webp", import.meta.url));
+  assert.equal(photo.subarray(8, 12).toString(), "WEBP");
+  assert.match(markup, /alt="A red 911 Turbo lifted apart/);
 });
 
 test("the write-up preserves the important prototype limitations", () => {
   for (const text of [
     "not an official Porsche service",
-    "do not sync to another device",
-    "not a 3D scene",
-    "They are not dealer quotes",
-    "they do not produce a cabin preview",
-    "service is outside my control",
+    "sync to another device",
+    "Karol Miklas",
+    "does not sell anything",
   ]) assert.ok(markup.includes(text), `Missing limitation: ${text}`);
 });
 
 test("the source links are pinned and the new-tab links are protected", () => {
   const sourceLinks = [...markup.matchAll(/href="([^"]+\/blob\/[^"]+)"/g)];
   assert.equal(sourceLinks.length, 5);
-  for (const [, href] of sourceLinks) assert.ok(href.includes("/blob/eb99d8b20cf2e33f394200df05ed288d1e665755/"));
+  for (const [, href] of sourceLinks) assert.ok(href.includes("/blob/d2dd1aad21cbb108b408d231aaabf1691fd96dd3/"));
   for (const [, attributes] of markup.matchAll(/<a\b([^>]+)>/g)) {
     if (attributes.includes('target="_blank"')) assert.ok(attributes.includes('rel="noopener noreferrer"'));
   }

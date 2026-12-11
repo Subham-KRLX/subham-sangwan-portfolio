@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import evaluation from "../../../data/wine-evaluation.json";
 
 const repository = "https://github.com/Subham-KRLX/Wine-quality-predictor-";
@@ -9,62 +9,68 @@ const source = `${repository}/blob/2c45b157821bf861d06631da1392e1fa59eb1f45`;
 const commonRatings = evaluation.rating_counts["5"] + evaluation.rating_counts["6"];
 
 export const metadata: Metadata = {
-  title: "Wine Quality Predictor Case Study",
+  title: "VinoPredict Case Study",
   description: "How I connected a React interface to a FastAPI wine prediction service, checked the model, and worked through its limitations.",
   alternates: { canonical: "/projects/wine-quality-predictor" },
   openGraph: {
-    title: "Wine Quality Predictor | Subham Sangwan",
+    title: "VinoPredict | Subham Sangwan",
     description: "A project walkthrough covering the prediction flow, validation and an honest look at model evaluation.",
     url: "/projects/wine-quality-predictor",
   },
   twitter: {
-    title: "Wine Quality Predictor | Subham Sangwan",
+    title: "VinoPredict | Subham Sangwan",
     description: "The build, the benchmark and the limitations of my wine quality project.",
   },
 };
 
 export default function WineCaseStudy() {
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#1a1a1a]">
+    <div className="study">
       <a href="#case-study" className="skip-link">Skip to case study</a>
-      <header className="border-b border-[#e5e0d8]">
-        <nav aria-label="Case study navigation" className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-6">
-          <Link href="/#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:underline">
-            <ArrowLeft size={18} aria-hidden="true" /> Back to projects
-          </Link>
-          <Link href="/" aria-label="Subham Sangwan home" className="text-2xl font-bold">SS.</Link>
-        </nav>
+      <header className="bar">
+        <Link href="/" className="bar-name">Subham Sangwan</Link>
+        <nav aria-label="Case study"><Link href="/#projects">All projects</Link></nav>
       </header>
 
-      <main id="case-study" tabIndex={-1} className="mx-auto max-w-5xl px-6 pb-16">
+      <main id="case-study" tabIndex={-1}>
         <article>
-          <header className="py-12 sm:py-16">
-            <p className="font-mono text-xs uppercase text-[#6b6b6b]">Project notes / AI &amp; ML</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">Wine Quality Predictor</h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#4a4a4a]">
-              I used this project to connect an ML model to a usable web app. A user enters
-              wine measurements, the API checks them, and the model returns an estimated
-              quality score. The harder part was working out what that score could actually tell us.
+          <header className="study-head">
+            <h1 className="title">VinoPredict</h1>
+            <p className="lead">
+              My first model found 2% of the good wines. This is how I got it to 58%, and what that still gets wrong.
             </p>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
-              <a href="https://wine-quality-predictor-pi.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
-                Open live project <ArrowUpRight size={16} aria-hidden="true" />
+            <p className="links">
+              <a href="https://wine-quality-predictor-pi.vercel.app/" target="_blank" rel="noopener noreferrer">
+                Open it <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a href={repository} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
-                <Github size={16} aria-hidden="true" /> Source code
-              </a>
-            </div>
-            <p className="mt-4 font-mono text-xs leading-relaxed text-[#6b6b6b]">React / FastAPI / Python / scikit-learn / Docker</p>
+              <a href={repository} target="_blank" rel="noopener noreferrer">Code</a>
+            </p>
           </header>
 
-          <figure>
-            <Image src="/case-studies/wine-prediction.png" alt="VinoPredict prediction form showing wine type, acidity, pH, sugar, density and alcohol inputs" width={1024} height={642} sizes="(min-width: 1024px) 976px, 100vw" />
-            <figcaption className="mt-3 text-sm text-[#6b6b6b]">The prediction form, from the project repository.</figcaption>
+          <figure className="study-photo">
+            <Image src="/projects/wine.webp" alt="VinoPredict home page, with a wine bottle beside the words Taste, measured" width={1600} height={1000} priority sizes="(min-width: 1200px) 1100px, 92vw" />
           </figure>
 
-          <div className="mt-12 space-y-12 text-base leading-relaxed text-[#4a4a4a] [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#1a1a1a] [&_p+p]:mt-4 [&_a]:underline [&_a]:underline-offset-4">
+          <div className="study-text">
+            <section aria-labelledby="good-wines">
+              <h2 id="good-wines">The 2% problem</h2>
+              <p>
+                The score model plays it safe and guesses close to average, so it almost never called a wine good. I kept
+                it for the score and trained a second model, Extra Trees, with one job: spot wines that tasters rated 7 or higher.
+              </p>
+              <table>
+                <caption>The same 264 good wines, none of them used in training</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Good wines found</th><th scope="col">Good labels correct</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Score of 7 or higher</th><td>6 of 264 (2%)</td><td>6 of 8 (75%)</td></tr>
+                  <tr><th scope="row">Second model</th><td>154 of 264 (58%)</td><td>154 of 251 (61%)</td></tr>
+                </tbody>
+              </table>
+              <p>The price is more false alarms: about 4 in 10 of its good labels are wrong.</p>
+            </section>
+
             <section aria-labelledby="the-task">
-              <h2 id="the-task">What I built</h2>
+              <h2 id="the-task">What it does</h2>
               <p>
                 The app estimates a sensory quality rating from 11 chemical measurements and
                 a red-or-white wine selection. I worked across the React form, FastAPI prediction
@@ -79,14 +85,14 @@ export default function WineCaseStudy() {
 
             <section aria-labelledby="request-flow">
               <h2 id="request-flow">From a reading to a result</h2>
-              <ol className="list-decimal space-y-3 pl-6 marker:font-mono marker:text-[#1a1a1a]">
+              <ol>
                 <li>The React form collects the readings and flags invalid inputs.</li>
-                <li>A JSON request goes to <code className="font-mono text-sm">POST /predict</code>. FastAPI checks the values again.</li>
-                <li>The backend puts the inputs in the saved feature order, applies the saved scaler and runs the Random Forest model.</li>
-                <li>The API returns a score, a quality label and model-wide feature importance. The interface displays the result or a specific error.</li>
+                <li>A JSON request goes to <code>POST /predict</code>. FastAPI checks the values again.</li>
+                <li>The backend puts the inputs in the saved feature order, applies the saved scaler and runs both models.</li>
+                <li>The API returns a score, a quality label and the readings that moved the score. The interface displays the result or a specific error.</li>
               </ol>
-              <p className="mt-4">
-                The current training script uses 100 trees with a maximum depth of 10. Random
+              <p>
+                The score model uses 100 trees with a maximum depth of 10. Random
                 Forest can model nonlinear relationships in tabular data by averaging tree
                 predictions. It is a practical starting point here, not a claim that it is the best model.
               </p>
@@ -108,10 +114,10 @@ export default function WineCaseStudy() {
             </section>
 
             <section aria-labelledby="benchmark">
-              <h2 id="benchmark">What the evaluation says</h2>
-              <p className="border-l-4 border-[#ff5c00] pl-4 font-medium text-[#1a1a1a]">
+              <h2 id="benchmark">Could another model score better?</h2>
+              <p>
                 These are saved benchmark results, not measured performance of the live backend.
-                The Extra Trees candidate has not replaced the production Random Forest model.
+                They compare models for the score. The Extra Trees candidate here has not replaced the production Random Forest model.
               </p>
               <p>
                 The benchmark uses {evaluation.sample_count.toLocaleString("en-US")} rows:
@@ -120,22 +126,22 @@ export default function WineCaseStudy() {
                 measurement rows stay in the same partition to avoid testing on copies of training
                 examples. Three-fold grouped cross-validation selects the candidate using only the training partition.
               </p>
-              <table className="mt-6 w-full table-fixed text-left text-sm">
-                <caption className="pb-3 text-left font-medium">Held-out results from the saved benchmark</caption>
-                <thead className="border-y border-[#e5e0d8] text-[#1a1a1a]">
-                  <tr><th scope="col" className="w-1/2 py-3 pr-2">Model</th><th scope="col" className="py-3 pr-2">MAE</th><th scope="col" className="py-3">R²</th></tr>
+              <table>
+                <caption>Held-out results from the saved benchmark</caption>
+                <thead>
+                  <tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">R²</th></tr>
                 </thead>
                 <tbody>
                   {evaluation.test_results.map(result => (
-                    <tr key={result.name} className="border-b border-[#e5e0d8]">
-                      <th scope="row" className="py-3 pr-2 font-normal">{result.name}</th>
-                      <td className="py-3 pr-2 font-mono">{result.mae.toFixed(3)}</td>
-                      <td className="py-3 font-mono">{result.r2.toFixed(3)}</td>
+                    <tr key={result.name}>
+                      <th scope="row">{result.name}</th>
+                      <td>{result.mae.toFixed(3)}</td>
+                      <td>{result.r2.toFixed(3)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="mt-4">
+              <p>
                 Lower MAE means a smaller average error in rating points. It is not an accuracy
                 percentage. Extra Trees improved the saved test MAE from 0.524 for the depth-10
                 Random Forest reference to 0.503, but that alone is not a reason to swap the deployed model.
@@ -156,14 +162,13 @@ export default function WineCaseStudy() {
                 The benchmark still underestimates rare high ratings. Changing every input to
                 an extreme value also creates combinations the model may never have seen.
                 A number inside a permitted range is not necessarily a familiar sample.
-                Model-wide feature importance is not an explanation of one particular prediction either.
               </p>
             </section>
 
             <section aria-labelledby="checks-and-next">
               <h2 id="checks-and-next">Checks and what I would do next</h2>
               <p>
-                The repository includes tests for invalid measurements, feature ordering,
+                The repository has tests for invalid measurements, feature ordering,
                 incompatible model artifacts, request failures and predictions on real red and
                 white dataset samples. Evaluation tests also check that duplicate measurements
                 do not cross the train/test split.
@@ -175,13 +180,13 @@ export default function WineCaseStudy() {
               </p>
             </section>
 
-            <section aria-labelledby="references" className="border-t border-[#e5e0d8] pt-8 text-sm">
-              <h2 id="references">Code and references</h2>
-              <p>Code and report snapshot: <code className="font-mono">2c45b15</code>. The figures above come from the report stored with that revision.</p>
-              <ul className="mt-4 list-disc space-y-2 pl-5">
+            <section aria-labelledby="references">
+              <h2 id="references">Code and sources</h2>
+              <p>The benchmark comes from the report saved at <code>2c45b15</code>, and the good-wine figures from <code>9669fd8</code>.</p>
+              <ul>
                 <li><a href={`${source}/frontend/src/data/evaluation.json`}>Saved evaluation report</a> and <a href={`${source}/ml_pipeline/evaluate_model.py`}>evaluation script</a></li>
                 <li><a href={`${source}/backend/app/model.py`}>Inference code</a> and <a href={`${source}/frontend/src/lib/prediction.js`}>request handling</a></li>
-                <li><a href={`${source}/docs/model-evaluation.md`}>Evaluation scope and limitations</a></li>
+                <li><a href={`${repository}/blob/9669fd8afcd9e6d7489b77c23f1efc99c8cd4a72/docs/model-evaluation.md`}>Evaluation scope and limitations</a></li>
                 <li><a href="https://archive.ics.uci.edu/dataset/186/wine+quality">UCI Wine Quality dataset</a>, Cortez et al. (2009), CC BY 4.0</li>
                 <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html">scikit-learn Random Forest documentation</a></li>
               </ul>
@@ -189,10 +194,8 @@ export default function WineCaseStudy() {
           </div>
         </article>
       </main>
-      <footer className="border-t border-[#e5e0d8] px-6 py-8">
-        <div className="mx-auto max-w-5xl text-sm">
-          <Link href="/#projects" className="inline-flex min-h-11 items-center gap-2 font-bold hover:underline"><ArrowLeft size={16} aria-hidden="true" /> Back to projects</Link>
-        </div>
+      <footer className="study-foot">
+        <Link href="/#projects">All projects</Link>
       </footer>
     </div>
   );
